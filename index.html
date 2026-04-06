@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>program_helper — Теория. Практика. Рост в IT.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #f8fafc;
+            font-family: system-ui, 'Segoe UI', 'Inter', 'Helvetica Neue', sans-serif;
+            color: #0a0c10;
+            line-height: 1.4;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 32px;
+        }
+
+        /* шапка */
+        .header {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 48px;
+        }
+
+        .logo {
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #1e2a3e, #2c3e50);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #2563eb;
+            background: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            flex-wrap: wrap;
+            font-weight: 500;
+            align-items: center;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #1e293b;
+            font-size: 1rem;
+            transition: color 0.2s;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover {
+            color: #2563eb;
+        }
+
+        .auth-btn {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            padding: 8px 18px;
+            border-radius: 40px;
+            font-weight: 500;
+            color: #1e293b;
+            text-decoration: none;
+            transition: all 0.2s;
+            cursor: pointer;
+        }
+
+        .auth-btn:hover {
+            background: #f1f5f9;
+            border-color: #94a3b8;
+        }
+
+        /* основной контент */
+        .main-content {
+            min-height: 60vh;
+        }
+
+        /* hero блок (только для главной) */
+        .hero {
+            text-align: center;
+            max-width: 780px;
+            margin: 0 auto 56px auto;
+        }
+
+        .hero h1 {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            background: linear-gradient(to right, #0f172a, #1e293b);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+        }
+
+        .hero .tagline {
+            font-size: 1.35rem;
+            color: #334155;
+            margin-bottom: 28px;
+            font-weight: 450;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #2563eb;
+            color: white;
+            font-weight: 600;
+            padding: 14px 32px;
+            border-radius: 48px;
+            text-decoration: none;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 8px rgba(37, 99, 235, 0.2);
+            transition: transform 0.15s, background 0.2s;
+            cursor: pointer;
+            border: none;
+        }
+
+        .cta-button:hover {
+            background: #1d4ed8;
+            transform: translateY(-2px);
+        }
+
+        /* секция выбора языка */
+        .lang-section {
+            margin: 56px 0 48px;
+        }
+
+        .lang-section h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 48px;
+            color: #0f172a;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 28px;
+        }
+
+        .lang-card {
+            background: white;
+            border-radius: 28px;
+            padding: 28px 24px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.02), 0 2px 6px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
+            border: 1px solid #eef2f6;
+            cursor: pointer;
+        }
+
+        .lang-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.1);
+            border-color: #cbdff2;
+        }
+
+        .lang-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 12px;
+            background: linear-gradient(145deg, #0f172a, #2d3a4e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        .lang-desc {
+            color: #2c3e50;
+            font-size: 0.95rem;
+            line-height: 1.45;
+            font-weight: 450;
+            border-left: 3px solid #2563eb;
+            padding-left: 14px;
+            margin-top: 8px;
+        }
+
+        /* стили для страниц (курсы, практика, блог) */
+        .page-section {
+            display: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page-section.active-page {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-header {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            color: #0f172a;
+            text-align: center;
+        }
+
+        .courses-list, .practice-list, .blog-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 28px;
+            margin-bottom: 40px;
+        }
+
+        .course-card, .practice-card, .blog-card {
+            background: white;
+            border-radius: 24px;
+            padding: 24px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.2s;
+        }
+
+        .course-card:hover, .practice-card:hover, .blog-card:hover {
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.12);
+            transform: translateY(-3px);
+        }
+
+        .course-title, .practice-title, .blog-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: #1e293b;
+        }
+
+        .course-desc, .practice-desc, .blog-excerpt {
+            color: #475569;
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .course-meta, .practice-meta {
+            font-size: 0.85rem;
+            color: #2563eb;
+            font-weight: 500;
+        }
+
+        .read-more {
+            color: #2563eb;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+
+        .footer {
+            margin-top: 72px;
+            padding: 32px 0 40px;
+            border-top: 1px solid #e2e8f0;
+            text-align: center;
+            color: #5b6e8c;
+            font-size: 0.85rem;
+        }
+
+        /* модальное окно для входа/регистрации */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 32px;
+            max-width: 420px;
+            width: 90%;
+            padding: 32px;
+            position: relative;
+            animation: slideUp 0.2s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-content h3 {
+            font-size: 1.8rem;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .modal-input {
+            width: 100%;
+            padding: 12px 16px;
+            margin: 12px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 40px;
+            font-size: 1rem;
+        }
+
+        .modal-btn {
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            border: none;
+            padding: 12px;
+            border-radius: 40px;
+            font-weight: 600;
+            margin-top: 16px;
+            cursor: pointer;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 28px;
+            cursor: pointer;
+            color: #64748b;
+        }
+
+        .switch-auth {
+            text-align: center;
+            margin-top: 20px;
+            color: #2563eb;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 780px) {
+            .container {
+                padding: 0 20px;
+            }
+            .header {
+                flex-direction: column;
+                gap: 16px;
+                align-items: flex-start;
+            }
+            .hero h1 {
+                font-size: 2.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo" data-nav="home">program_<span>helper</span></div>
+            <div class="nav-links">
+                <a data-nav="home">Главная</a>
+                <a data-nav="courses">Курсы</a>
+                <a data-nav="practice">Практика</a>
+                <a data-nav="blog">Блог</a>
+                <a class="auth-btn" id="openAuthModal">Вход/Регистрация</a>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <!-- Главная страница -->
+            <div id="homePage" class="page-section active-page">
+                <div class="hero">
+                    <h1>Начни свой путь в IT сегодня.</h1>
+                    <div class="tagline">
+                        <span style="color:#2563eb; font-weight:600;">Теория бесплатно.</span> Практика по подписке.
+                    </div>
+                    <button class="cta-button" id="startLearningBtn">Начать учиться бесплатно →</button>
+                    <p style="margin-top: 22px; font-size: 0.9rem; color: #475569;">
+                        Выбери направление и начни обучение за 0₽
+                    </p>
+                </div>
+                <div class="lang-section">
+                    <h2>Выбери язык программирования</h2>
+                    <div class="cards-grid">
+                        <div class="lang-card" data-lang="C">
+                            <div class="lang-title">C</div>
+                            <div class="lang-desc">C — Системное программирование, основы</div>
+                        </div>
+                        <div class="lang-card" data-lang="C++">
+                            <div class="lang-title">C++</div>
+                            <div class="lang-desc">C++ — Объектно-ориентированное программирование</div>
+                        </div>
+                        <div class="lang-card" data-lang="JavaScript">
+                            <div class="lang-title">JavaScript</div>
+                            <div class="lang-desc">JavaScript — Интерактивный веб, фронтенд</div>
+                        </div>
+                        <div class="lang-card" data-lang="Python">
+                            <div class="lang-title">Python</div>
+                            <div class="lang-desc">Python — Бэкенд, автоматизация, AI</div>
+                        </div>
+                        <div class="lang-card" data-lang="Java">
+                            <div class="lang-title">Java</div>
+                            <div class="lang-desc">Java — Корпоративный бэкенд, Android</div>
+                        </div>
+                        <div class="lang-card" data-lang="SQL">
+                            <div class="lang-title">SQL</div>
+                            <div class="lang-desc">SQL — Работа с данными и базами</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Курсы -->
+            <div id="coursesPage" class="page-section">
+                <h2 class="page-header">🔥 Наши курсы</h2>
+                <div class="courses-list">
+                    <div class="course-card">
+                        <div class="course-title">Основы Python</div>
+                        <div class="course-desc">Изучите Python с нуля: синтаксис, функции, работа с файлами, основы ООП. Подходит для начинающих.</div>
+                        <div class="course-meta">⭐ 34 урока • 12 часов теории</div>
+                        <a class="read-more" data-course="python-basics">Подробнее →</a>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-title">JavaScript для фронтенда</div>
+                        <div class="course-desc">DOM-манипуляции, асинхронность, fetch API, современный ES6+. Создавайте интерактивные веб-приложения.</div>
+                        <div class="course-meta">⭐ 42 урока • 18 часов практики</div>
+                        <a class="read-more" data-course="js-frontend">Подробнее →</a>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-title">Java: с нуля до middle</div>
+                        <div class="course-desc">Коллекции, многопоточность, Spring Boot основы. Подготовка к реальным проектам. </div>
+                        <div class="course-meta">⭐ 56 уроков • 24 часа</div>
+                        <a class="read-more" data-course="java-course">Подробнее →</a>
+                    </div>
+                    <div class="course-card">
+                        <div class="course-title">SQL & Базы данных</div>
+                        <div class="course-desc">SELECT, JOIN, оконные функции, индексы, проектирование БД. Станьте экспертом по данным.</div>
+                        <div class="course-meta">⭐ 28 уроков • 10 часов</div>
+                        <a class="read-more" data-course="sql-master">Подробнее →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Практика -->
+            <div id="practicePage" class="page-section">
+                <h2 class="page-header">💻 Практические задания</h2>
+                <div class="practice-list">
+                    <div class="practice-card">
+                        <div class="practice-title">Алгоритмы на Python</div>
+                        <div class="practice-desc">Решите 50 задач по алгоритмам и структурам данных: сортировки, деревья, динамическое программирование.</div>
+                        <div class="practice-meta">🏆 3 уровня сложности • Автотесты</div>
+                        <a class="read-more" data-practice="algo-python">Начать практику →</a>
+                    </div>
+                    <div class="practice-card">
+                        <div class="practice-title">Веб-проект: ToDo App</div>
+                        <div class="practice-desc">Создайте полноценное приложение на JavaScript + LocalStorage. Практика работы с DOM и событиями.</div>
+                        <div class="practice-meta">🎯 Проект для портфолио</div>
+                        <a class="read-more" data-practice="todo-app">Выполнить задание →</a>
+                    </div>
+                    <div class="practice-card">
+                        <div class="practice-title">Базы данных: 20 SQL задач</div>
+                        <div class="practice-desc">Практика по сложным запросам, подзапросам и агрегации. Реальные кейсы.</div>
+                        <div class="practice-meta">📊 Интерактивный тренажер</div>
+                        <a class="read-more" data-practice="sql-tasks">Приступить →</a>
+                    </div>
+                    <div class="practice-card">
+                        <div class="practice-title">Мини-игра на C++</div>
+                        <div class="practice-desc">Реализуйте консольную игру "Угадай число" с системой рекордов. ООП, работа с памятью.</div>
+                        <div class="practice-meta">🎮 Игровой проект</div>
+                        <a class="read-more" data-practice="cpp-game">Начать кодить →</a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Блог -->
+            <div id="blogPage" class="page-section">
+                <h2 class="page-header">📝 Блог программиста</h2>
+                <div class="blog-list">
+                    <div class="blog-card">
+                        <div class="blog-title">Как учить программирование эффективно?</div>
+                        <div class="blog-excerpt">Методики, ресурсы и личный опыт: как не выгореть и дойти до джуниора за 6 месяцев. Читать полностью →</div>
+                        <a class="read-more" data-blog="effective-learning">Читать статью</a>
+                        <div style="margin-top: 12px; font-size:0.75rem; color:#94a3b8;">📅 15 марта 2026 • 8 мин чтения</div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-title">Топ-5 ошибок на собеседовании</div>
+                        <div class="blog-excerpt">Какие технические и софт-скиллы проваливают кандидатов. Советы от senior-разработчиков.</div>
+                        <a class="read-more" data-blog="interview-mistakes">Разобрать ошибки</a>
+                        <div style="margin-top: 12px; font-size:0.75rem; color:#94a3b8;">📅 5 марта 2026 • 5 мин</div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-title">Почему SQL важен даже для бэкендеров?</div>
+                        <div class="blog-excerpt">Глубокое погружение в оптимизацию запросов и работу с большими данными. Примеры реальных кейсов.</div>
+                        <a class="read-more" data-blog="sql-importance">Узнать подробнее</a>
+                        <div style="margin-top: 12px; font-size:0.75rem; color:#94a3b8;">📅 20 февраля 2026 • 10 мин</div>
+                    </div>
+                    <div class="blog-card">
+                        <div class="blog-title">AI-инструменты для разработчика: ускоряем работу</div>
+                        <div class="blog-excerpt">ChatGPT, Copilot, Cursor: как использовать нейросети для повышения продуктивности.</div>
+                        <a class="read-more" data-blog="ai-tools">Изучить обзор</a>
+                        <div style="margin-top: 12px; font-size:0.75rem; color:#94a3b8;">📅 1 марта 2026 • 7 мин</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            Powered by program_helper
+        </div>
+    </div>
+
+    <!-- Модальное окно Вход/Регистрация -->
+    <div id="authModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h3 id="modalTitle">Вход</h3>
+            <input type="text" id="authLogin" class="modal-input" placeholder="Логин или email">
+            <input type="password" id="authPassword" class="modal-input" placeholder="Пароль">
+            <button id="submitAuthBtn" class="modal-btn">Войти</button>
+            <div id="switchAuthMode" class="switch-auth">Нет аккаунта? Зарегистрироваться</div>
+        </div>
+    </div>
+
+    <script>
+        // состояние авторизации (демо)
+        let isLoggedIn = false;
+        let currentUser = null;
+
+        // DOM элементы страниц
+        const pages = {
+            home: document.getElementById('homePage'),
+            courses: document.getElementById('coursesPage'),
+            practice: document.getElementById('practicePage'),
+            blog: document.getElementById('blogPage')
+        };
+
+        function showPage(pageId) {
+            Object.keys(pages).forEach(key => {
+                pages[key].classList.remove('active-page');
+            });
+            pages[pageId].classList.add('active-page');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // навигация
+        document.querySelectorAll('[data-nav]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                const nav = el.getAttribute('data-nav');
+                if (nav === 'home') showPage('home');
+                if (nav === 'courses') showPage('courses');
+                if (nav === 'practice') showPage('practice');
+                if (nav === 'blog') showPage('blog');
+            });
+        });
+
+        // кнопка "Начать учиться бесплатно" на главной
+        document.getElementById('startLearningBtn')?.addEventListener('click', () => {
+            if (isLoggedIn) {
+                alert('✅ Добро пожаловать! Весь теоретический материал уже доступен. Перейдите в раздел "Курсы" или выберите язык.');
+                showPage('courses');
+            } else {
+                alert('🔓 Для доступа к полной теории и практике необходимо войти или зарегистрироваться.');
+                document.getElementById('authModal').classList.add('active');
+            }
+        });
+
+        // обработка карточек языков (главная)
+        document.querySelectorAll('.lang-card').forEach(card => {
+            card.addEventListener('click', () => {
+                const lang = card.getAttribute('data-lang') || card.querySelector('.lang-title')?.innerText;
+                if (isLoggedIn) {
+                    alert(`📖 Открыт бесплатный раздел по языку ${lang}. Здесь теория, примеры и первые уроки. (Демо-материалы)`);
+                } else {
+                    alert(`✨ Чтобы начать изучение ${lang}, войдите в аккаунт — теория бесплатна!`);
+                    document.getElementById('authModal').classList.add('active');
+                }
+            });
+        });
+
+        // интерактив для карточек курсов, практики, блога (всплывающие сообщения)
+        document.querySelectorAll('.read-more').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const course = link.getAttribute('data-course');
+                const practice = link.getAttribute('data-practice');
+                const blog = link.getAttribute('data-blog');
+                if (course) {
+                    alert(`📘 Курс "${link.closest('.course-card')?.querySelector('.course-title')?.innerText}" будет доступен после входа. Теория бесплатно!`);
+                } else if (practice) {
+                    if (isLoggedIn) {
+                        alert(`💪 Отличная практика! Задание "${link.closest('.practice-card')?.querySelector('.practice-title')?.innerText}" уже ждёт вас. Удачи!`);
+                    } else {
+                        alert(`🔐 Практика доступна по подписке. Войдите, чтобы начать выполнение.`);
+                    }
+                } else if (blog) {
+                    const blogTitle = link.closest('.blog-card')?.querySelector('.blog-title')?.innerText;
+                    alert(`📰 "${blogTitle}" — полная версия статьи в разработке. Следите за обновлениями блога!`);
+                } else {
+                    alert('Контент скоро появится!');
+                }
+            });
+        });
+
+        // модальное окно
+        const modal = document.getElementById('authModal');
+        const openModalBtn = document.getElementById('openAuthModal');
+        const closeModalSpan = document.querySelector('.close-modal');
+        const submitBtn = document.getElementById('submitAuthBtn');
+        const switchModeSpan = document.getElementById('switchAuthMode');
+        const modalTitle = document.getElementById('modalTitle');
+        let isRegisterMode = false;
+
+        function updateAuthModal() {
+            if (isRegisterMode) {
+                modalTitle.innerText = 'Регистрация';
+                submitBtn.innerText = 'Зарегистрироваться';
+                switchModeSpan.innerText = 'Уже есть аккаунт? Войти';
+            } else {
+                modalTitle.innerText = 'Вход';
+                submitBtn.innerText = 'Войти';
+                switchModeSpan.innerText = 'Нет аккаунта? Зарегистрироваться';
+            }
+        }
+
+        openModalBtn.addEventListener('click', () => {
+            isRegisterMode = false;
+            updateAuthModal();
+            modal.classList.add('active');
+        });
+
+        closeModalSpan.addEventListener('click', () => {
+            modal.classList.remove('active');
+        });
+
+        window.addEventListener('click', (e) => {
+            if (e.target === modal) modal.classList.remove('active');
+        });
+
+        switchModeSpan.addEventListener('click', () => {
+            isRegisterMode = !isRegisterMode;
+            updateAuthModal();
+        });
+
+        submitBtn.addEventListener('click', () => {
+            const login = document.getElementById('authLogin').value.trim();
+            const pass = document.getElementById('authPassword').value.trim();
+            if (!login || !pass) {
+                alert('Пожалуйста, заполните логин и пароль');
+                return;
+            }
+            if (isRegisterMode) {
+                // регистрация (демо)
+                localStorage.setItem('demo_user', login);
+                isLoggedIn = true;
+                currentUser = login;
+                alert(`✅ Регистрация успешна! Добро пожаловать, ${login}. Теория полностью открыта.`);
+                modal.classList.remove('active');
+                document.getElementById('authLogin').value = '';
+                document.getElementById('authPassword').value = '';
+                updateUIAfterAuth();
+            } else {
+                // вход: любой логин/пароль работает в демо-целях
+                const savedUser = localStorage.getItem('demo_user');
+                if (login && pass) {
+                    isLoggedIn = true;
+                    currentUser = login;
+                    alert(`🔓 Вход выполнен. Привет, ${login}! Теперь вам доступна бесплатная теория и часть практики.`);
+                    modal.classList.remove('active');
+                    document.getElementById('authLogin').value = '';
+                    document.getElementById('authPassword').value = '';
+                    updateUIAfterAuth();
+                } else {
+                    alert('Неверные данные');
+                }
+            }
+        });
+
+        function updateUIAfterAuth() {
+            const authBtn = document.getElementById('openAuthModal');
+            if (isLoggedIn && currentUser) {
+                authBtn.innerText = `👤 ${currentUser}`;
+                authBtn.style.background = '#eef2ff';
+                authBtn.style.borderColor = '#2563eb';
+                // даем подсказку
+                alert('🎉 Теперь вы авторизованы! Теория полностью бесплатна, практика доступна по подписке (демо-режим).');
+            } else {
+                authBtn.innerText = 'Вход/Регистрация';
+                authBtn.style.background = '';
+            }
+        }
+
+        // проверяем сохраненную сессию (необязательно)
+        const stored = localStorage.getItem('demo_user');
+        if (stored) {
+            isLoggedIn = true;
+            currentUser = stored;
+            updateUIAfterAuth();
+        }
+
+        // при клике на кнопку практики внутри карточек — дополнительная логика для подписки (демо)
+        // уже реализовано выше в read-more
+    </script>
+</body>
+</html>
